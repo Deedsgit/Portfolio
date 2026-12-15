@@ -271,7 +271,7 @@ section .main-container {
   align-items: center;
 }
 .skills-details .text {
-  width: 50%;
+  width: 42%;
 }
 .skills-details p {
   color: white;
@@ -498,9 +498,9 @@ span {
 }
 
 .typing-text {
-  font-size: 34px;
+  font-size: clamp(20px, 4vw, 34px);
   font-weight: 600;
-  min-width: 280px;
+  min-width: 380px;
 }
 
 .typing-text span {
@@ -533,24 +533,16 @@ span {
 @keyframes words {
   0%,
   40% {
-    content: "Web Developer";
+    content: "Cybersecurity Analyst";
   }
   40%,
   60% {
-    content: "Ethical Hacker";
+    content: "Full-Stack Developer";
   }
   60%,
   100% {
-    content: "Bounty Hunter";
+    content: "IT Support Engineer";
   }
-  /* 61%,
-  80% {
-    content: "Youtuber";
-  }
-  81%,
-  100% {
-    content: "Script Writer";
-  } */
 }
 
 @media (max-width: 1000px) {
@@ -639,7 +631,7 @@ span {
     flex-direction: column;
   }
   .skills-details .text {
-    width: 100px;
+    width: 100%;
     margin-bottom: 50px;
   }
   .skills-details .boxes {
@@ -751,4 +743,229 @@ section .button button:hover {
   border-color: #b74b4b;
   color: #b74b4b;
   background-color: #000000;
+}
+
+/* ===== Skill groups ===== */
+.skills-details .boxes {
+  width: 55%;
+}
+.skills-details .box.skill-group {
+  background: #111;
+  border: 1px solid rgba(183, 75, 75, 0.4);
+  border-radius: 12px;
+  padding: 20px 22px;
+  width: calc(100% / 2 - 20px);
+  transition: 0.3s ease;
+}
+.skills-details .box.skill-group:hover {
+  border-color: #b74b4b;
+  box-shadow: 0 0 20px rgba(183, 75, 75, 0.35);
+}
+.skills-details .box.skill-group .topic {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+.skill-list {
+  list-style: none;
+}
+.skill-list li {
+  position: relative;
+  padding-left: 18px;
+  margin: 6px 0;
+  font-size: 14px;
+  color: #ddd;
+  line-height: 1.5;
+}
+.skill-list li::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 11px;
+  color: #b74b4b;
+}
+
+/* ===== Experience timeline ===== */
+.experience .timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 30px;
+}
+.experience .timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: #b74b4b;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -30px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #b74b4b;
+  box-shadow: 0 0 10px #b74b4b;
+}
+.timeline-card {
+  background: #111;
+  border: 1px solid rgba(183, 75, 75, 0.4);
+  border-radius: 12px;
+  padding: 25px 30px;
+  transition: 0.3s ease;
+}
+.timeline-card:hover {
+  border-color: #b74b4b;
+  box-shadow: 0 0 20px rgba(183, 75, 75, 0.35);
+}
+.timeline-card .role {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.timeline-card .role h3 {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 600;
+}
+.timeline-card .date {
+  font-size: 14px;
+  color: #b74b4b;
+  font-weight: 500;
+}
+.timeline-card .org {
+  font-size: 16px;
+  color: #b74b4b;
+  margin: 6px 0 14px;
+  font-weight: 500;
+}
+.timeline-card ul,
+.project-box ul {
+  list-style: none;
+}
+.timeline-card ul li,
+.project-box ul li {
+  position: relative;
+  padding-left: 18px;
+  margin: 7px 0;
+  font-size: 14.5px;
+  color: #ddd;
+  line-height: 1.6;
+}
+.timeline-card ul li::before,
+.project-box ul li::before {
+  content: "\f0da";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 13px;
+  color: #b74b4b;
+}
+
+/* ===== Projects ===== */
+.projects .boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.projects .boxes .box.project-box {
+  width: calc(100% / 2 - 20px);
+  margin: 20px 0;
+  background: #111;
+  border: 1px solid rgba(183, 75, 75, 0.4);
+  border-radius: 12px;
+  padding: 30px 25px;
+  text-align: left;
+  color: white;
+  transition: 0.3s ease;
+}
+.projects .boxes .box.project-box:hover {
+  border-color: #b74b4b;
+  box-shadow: 0 0 20px rgba(183, 75, 75, 0.35);
+}
+.project-box .icon {
+  height: 50px;
+  width: 50px;
+  background: #b74b4b;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 50px;
+  font-size: 18px;
+  color: white;
+  margin-bottom: 15px;
+}
+.project-box .topic {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.project-box .topic .date {
+  display: block;
+  font-size: 13px;
+  color: #b74b4b;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.project-box .stack {
+  font-size: 14px;
+  color: #b74b4b;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+/* ===== Section spacing for new sections ===== */
+.experience,
+.projects {
+  background: #000;
+}
+
+@media (max-width: 968px) {
+  .skills-details .boxes {
+    width: 100%;
+  }
+  .skills-details .box.skill-group {
+    width: 100%;
+  }
+  .projects .boxes .box.project-box {
+    width: 100%;
+  }
+  .typing-text {
+    min-width: 0;
+  }
+  .experience .timeline {
+    padding-left: 24px;
+  }
+}
+
+/* Contact email */
+.email-link {
+  display: inline-block;
+  margin: 15px 0 5px;
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 600;
+  color: #b74b4b;
+  border-bottom: 2px solid #b74b4b;
+  transition: 0.3s ease;
+}
+.email-link:hover {
+  color: #fff;
+  border-color: #fff;
+}
+.contact .button a {
+  display: inline-block;
 }
